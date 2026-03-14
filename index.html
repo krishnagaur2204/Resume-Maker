@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Application Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h1>ResumeAI<span>Pro</span></h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="clearBtn"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+                <button class="btn btn-primary" id="downloadPdfBtn"><i class="fa-solid fa-download"></i> Download PDF</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Panel: Input Forms -->
+            <section class="editor-panel scroll-container">
+                <div class="editor-header">
+                    <h2>Your Details</h2>
+                    <p>Enter your information below to generate your professional resume.</p>
+                </div>
+
+                <div class="accordion-container" id="editorAccordion">
+                    
+                    <!-- Personal Details -->
+                    <div class="accordion-item active">
+                        <div class="accordion-header">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-user"></i> Personal Information
+                            </div>
+                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" placeholder="John Doe" value="Ritik Kumar">
+                                </div>
+                                <div class="form-group">
+                                    <label for="jobTitle">Professional Title</label>
+                                    <input type="text" id="jobTitle" placeholder="Software Engineer" value="Software Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" placeholder="john@example.com" value="ritik@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" placeholder="+1 234 567 8900" value="+91 9876543210">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location" placeholder="City, Country" value="New Delhi, India">
+                                </div>
+                                <div class="form-group">
+                                    <label for="linkedin">LinkedIn/Website (Optional)</label>
+                                    <input type="text" id="linkedin" placeholder="linkedin.com/in/johndoe" value="linkedin.com/in/ritik">
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="summary">Professional Summary</label>
+                                <textarea id="summary" rows="4" placeholder="Briefly describe your professional background and goals...">Motivated and detail-oriented Software Developer with experience in building web applications. Passionate about creating elegant solutions and learning new technologies.</textarea>
+                                <button class="btn btn-ai-assist" id="aiSummaryBtn" type="button">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Enhance Summary
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-briefcase"></i> Work Experience
+                            </div>
+                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div id="experienceList" class="dynamic-list">
+                                <!-- Experience items will be added here -->
+                            </div>
+                            <button class="btn btn-secondary add-btn" id="addExperienceBtn" type="button">
+                                <i class="fa-solid fa-plus"></i> Add Experience
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-graduation-cap"></i> Education
+                            </div>
+                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div id="educationList" class="dynamic-list">
+                                <!-- Education items will be added here -->
+                            </div>
+                            <button class="btn btn-secondary add-btn" id="addEducationBtn" type="button">
+                                <i class="fa-solid fa-plus"></i> Add Education
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="accordion-title">
+                                <i class="fa-solid fa-star"></i> Skills
+                            </div>
+                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="form-group full-width">
+                                <label for="skillsInput">Add Skills (Comma separated)</label>
+                                <input type="text" id="skillsInput" placeholder="e.g. JavaScript, React, Python, UI/UX" value="HTML, CSS, JavaScript, React, Node.js">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Right Panel: Live Preview -->
+            <section class="preview-panel">
+                <div class="preview-header">
+                    <h2>Live Preview</h2>
+                    <div class="preview-controls">
+                        <span>Theme:</span>
+                        <div class="color-picker" id="themePicker">
+                            <div class="color-option active" style="background-color: #2563eb;" data-color="#2563eb"></div>
+                            <div class="color-option" style="background-color: #0f172a;" data-color="#0f172a"></div>
+                            <div class="color-option" style="background-color: #059669;" data-color="#059669"></div>
+                            <div class="color-option" style="background-color: #7c3aed;" data-color="#7c3aed"></div>
+                            <div class="color-option" style="background-color: #e11d48;" data-color="#e11d48"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-wrapper scroll-container">
+                    <div class="resume-document" id="resumeDocument">
+                        <!-- Resume Content dynamically generated here -->
+                        <div class="resume-header">
+                            <h1 id="previewName">John Doe</h1>
+                            <h2 id="previewTitle">Software Engineer</h2>
+                            <div class="resume-contact">
+                                <span id="previewEmail"><i class="fa-solid fa-envelope"></i> john@example.com</span>
+                                <span id="previewPhone"><i class="fa-solid fa-phone"></i> +1 234 567 8900</span>
+                                <span id="previewLocation"><i class="fa-solid fa-location-dot"></i> City, Country</span>
+                                <span id="previewLinkedin"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/johndoe</span>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-body">
+                            <div class="resume-section">
+                                <h3 class="section-title">Professional Summary</h3>
+                                <p id="previewSummary">Briefly describe your professional background...</p>
+                            </div>
+
+                            <div class="resume-section">
+                                <h3 class="section-title">Experience</h3>
+                                <div id="previewExperienceList">
+                                    <!-- Experience items -->
+                                </div>
+                            </div>
+
+                            <div class="resume-section">
+                                <h3 class="section-title">Education</h3>
+                                <div id="previewEducationList">
+                                    <!-- Education items -->
+                                </div>
+                            </div>
+
+                            <div class="resume-section">
+                                <h3 class="section-title">Skills</h3>
+                                <div class="skills-container" id="previewSkillsList">
+                                    <!-- Skill tags -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Loading Overlay for AI Actions -->
+        <div class="ai-overlay" id="aiOverlay">
+            <div class="loader-content">
+                <i class="fa-solid fa-wand-magic-sparkles fa-spin"></i>
+                <h3>AI is working its magic...</h3>
+                <p>Enhancing your resume content for maximum impact.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Wrapper for PDF Generation -->
+    <div id="printWrapper" class="print-only"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
